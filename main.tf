@@ -12,5 +12,12 @@ resource "aws_appfabric_app_authorization_connection" "appfabric_app_authorizati
       redirect_uri = auth_request.value.redirect_uri
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

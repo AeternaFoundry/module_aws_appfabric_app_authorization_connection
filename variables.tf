@@ -9,6 +9,8 @@ Optional:
     - auth_request (block):
         - code (required)
         - redirect_uri (required)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -19,6 +21,9 @@ EOT
       code         = string
       redirect_uri = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
